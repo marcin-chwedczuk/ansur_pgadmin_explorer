@@ -22,6 +22,7 @@ data/raw/*
 !data/raw/*.csv.gz
 data/sample/*
 !data/sample/.gitkeep
+!data/sample/*.csv.gz
 
 # pgAdmin local/session artifacts
 pgadmin-data/
