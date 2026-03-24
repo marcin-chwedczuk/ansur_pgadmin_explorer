@@ -1,0 +1,26 @@
+# Environment files
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs and temp
+*.log
+tmp/
+
+# Local data artifacts (keep folder structure, ignore files)
+data/raw/*
+!data/raw/.gitkeep
+data/sample/*
+!data/sample/.gitkeep
+
+# pgAdmin local/session artifacts
+pgadmin-data/

@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "ansur-local",
+      "Group": "ANSUR",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "ansur",
+      "Username": "ansur",
+      "SSLMode": "prefer"
+    }
+  }
+}
