@@ -19,6 +19,7 @@ tmp/
 # Local data artifacts (keep folder structure, ignore files)
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/*.csv.gz
 data/sample/*
 !data/sample/.gitkeep
 
