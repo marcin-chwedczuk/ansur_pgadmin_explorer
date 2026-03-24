@@ -36,6 +36,28 @@ services:
       - pgadmin_data:/var/lib/pgadmin
       - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
 
+  seed:
+    build:
+      context: ..
+      dockerfile: docker/seed/Dockerfile
+    container_name: ansur-seed
+    profiles: ["seed"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://ansur@postgres:5432/ansur}
+    volumes:
+      - ../data:/workspace/data:ro
+      - ../tools/seed:/app/tools/seed:ro
+    command:
+      - --db-url
+      - ${DATABASE_URL:-postgresql://ansur@postgres:5432/ansur}
+      - --config
+      - /app/tools/seed/datasets.sample.yml
+      - --data-dir
+      - /workspace/data/sample
+
 volumes:
   postgres_data:
   pgadmin_data:

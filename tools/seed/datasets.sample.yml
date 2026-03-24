@@ -1,0 +1,156 @@
+ansur_measurements: &ansur_measurements
+  - abdominalextensiondepthsitting
+  - acromialheight
+  - acromionradialelength
+  - anklecircumference
+  - axillaheight
+  - balloffootcircumference
+  - balloffootlength
+  - biacromialbreadth
+  - bicepscircumferenceflexed
+  - bicristalbreadth
+  - bideltoidbreadth
+  - bimalleolarbreadth
+  - bitragionchinarc
+  - bitragionsubmandibulararc
+  - bizygomaticbreadth
+  - buttockcircumference
+  - buttockdepth
+  - buttockheight
+  - buttockkneelength
+  - buttockpopliteallength
+  - calfcircumference
+  - cervicaleheight
+  - chestbreadth
+  - chestcircumference
+  - chestdepth
+  - chestheight
+  - crotchheight
+  - crotchlengthomphalion
+  - crotchlengthposterioromphalion
+  - earbreadth
+  - earlength
+  - earprotrusion
+  - elbowrestheight
+  - eyeheightsitting
+  - footbreadthhorizontal
+  - footlength
+  - forearmcenterofgriplength
+  - forearmcircumferenceflexed
+  - forearmforearmbreadth
+  - forearmhandlength
+  - functionalleglength
+  - handbreadth
+  - handcircumference
+  - handlength
+  - headbreadth
+  - headcircumference
+  - headlength
+  - heelanklecircumference
+  - heelbreadth
+  - hipbreadth
+  - hipbreadthsitting
+  - iliocristaleheight
+  - interpupillarybreadth
+  - interscyei
+  - interscyeii
+  - kneeheightmidpatella
+  - kneeheightsitting
+  - lateralfemoralepicondyleheight
+  - lateralmalleolusheight
+  - lowerthighcircumference
+  - mentonsellionlength
+  - neckcircumference
+  - neckcircumferencebase
+  - overheadfingertipreachsitting
+  - palmlength
+  - poplitealheight
+  - radialestylionlength
+  - shouldercircumference
+  - shoulderelbowlength
+  - shoulderlength
+  - sittingheight
+  - sleevelengthspinewrist
+  - sleeveoutseam
+  - span
+  - stature
+  - suprasternaleheight
+  - tenthribheight
+  - thighcircumference
+  - thighclearance
+  - thumbtipreach
+  - tibialheight
+  - tragiontopofhead
+  - trochanterionheight
+  - verticaltrunkcircumferenceusa
+  - waistbacklength
+  - waistbreadth
+  - waistcircumference
+  - waistdepth
+  - waistfrontlengthsitting
+  - waistheightomphalion
+  - wristcircumference
+  - wristheight
+
+datasets:
+  - key: ansur_ii_male
+    source_dataset: ANSUR II Male
+    source_file: ANSUR_II_MALE_Public_sample200.csv.gz
+    table_name: ansur_ii_male
+    measurement_unit: mm
+    measurement_columns: *ansur_measurements
+    column_renames_file: mappings/ansur_ii_columns.yml
+
+  - key: ansur_ii_female
+    source_dataset: ANSUR II Female
+    source_file: ANSUR_II_FEMALE_Public_sample200.csv.gz
+    table_name: ansur_ii_female
+    measurement_unit: mm
+    measurement_columns: *ansur_measurements
+    column_renames_file: mappings/ansur_ii_columns.yml
+
+  - key: nhanes_2015_2018_men
+    source_dataset: NHANES 2015-2018 Men 20+
+    source_file: NHANES15-18_menAge20YearsAndOver_sample200.csv.gz
+    table_name: nhanes_2015_2018_men_20_plus
+    measurement_unit: mm
+    measurement_columns:
+      - BMXHT
+      - BMXWAIST
+    column_renames:
+      "": source_row_index
+      SEQN: respondent_sequence_number
+      RIAGENDR: sex_code
+      RIDRETH3: race_ethnicity_code
+      RIDAGEYR: age_years
+      BMXHT: stature_mm
+      BMXBMI: body_mass_index
+      BMXWT: body_mass_kg
+      BMXWAIST: waist_circumference_mm
+      RIDEXPRG: pregnancy_status_code
+      WTMEC2YR: mec_exam_weight_2yr
+      WTMEC4YR: mec_exam_weight_4yr
+      combinedWeight: combined_weight_4yr
+
+  - key: nhanes_2015_2018_women
+    source_dataset: NHANES 2015-2018 Women 20+
+    source_file: NHANES15-18_womenAge20YearsAndOver_sample200.csv.gz
+    table_name: nhanes_2015_2018_women_20_plus
+    measurement_unit: mm
+    measurement_columns:
+      - BMXHT
+      - BMXWAIST
+    column_renames:
+      "": source_row_index
+      SEQN: respondent_sequence_number
+      RIAGENDR: sex_code
+      RIDRETH3: race_ethnicity_code
+      RIDAGEYR: age_years
+      BMXHT: stature_mm
+      BMXBMI: body_mass_index
+      BMXWT: body_mass_kg
+      BMXWAIST: waist_circumference_mm
+      RIDEXPRG: pregnancy_status_code
+      WTMEC2YR: mec_exam_weight_2yr
+      WTMEC4YR: mec_exam_weight_4yr
+      combinedWeight: combined_weight_4yr
